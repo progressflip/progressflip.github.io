@@ -1,0 +1,6 @@
+.DS_Store
+# 网站上已删掉的 episode, 不公开
+assets/media/real/20_*
+assets/media/real/22_*
+assets/media/real/26_*
+assets/media/real/real.json

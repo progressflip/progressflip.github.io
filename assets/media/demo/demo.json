@@ -1,0 +1,91 @@
+{
+ "whiskey": {
+  "ep": 268,
+  "fps": 20,
+  "duration": 140.35,
+  "phases": [
+   {
+    "name": "Grasp the jigger",
+    "t": 0.0,
+    "thumb": "whiskey_ph0.jpg"
+   },
+   {
+    "name": "Add syrup",
+    "t": 8.95,
+    "thumb": "whiskey_ph1.jpg"
+   },
+   {
+    "name": "Add whiskey",
+    "t": 32.35,
+    "thumb": "whiskey_ph2.jpg"
+   },
+   {
+    "name": "Add ice",
+    "t": 58.75,
+    "thumb": "whiskey_ph3.jpg"
+   },
+   {
+    "name": "Add lemon",
+    "t": 77.25,
+    "thumb": "whiskey_ph4.jpg"
+   },
+   {
+    "name": "Stir",
+    "t": 85.2,
+    "thumb": "whiskey_ph5.jpg"
+   },
+   {
+    "name": "Shake",
+    "t": 98.8,
+    "thumb": "whiskey_ph6.jpg"
+   },
+   {
+    "name": "Serve the drink",
+    "t": 110.45,
+    "thumb": "whiskey_ph7.jpg"
+   }
+  ]
+ },
+ "table": {
+  "ep": 191,
+  "fps": 20,
+  "duration": 110.1,
+  "phases": [
+   {
+    "name": "Tissues",
+    "t": 0.0,
+    "thumb": "table_ph0.jpg"
+   },
+   {
+    "name": "Paper cup",
+    "t": 17.65,
+    "thumb": "table_ph1.jpg"
+   },
+   {
+    "name": "Pink plate",
+    "t": 25.85,
+    "thumb": "table_ph2.jpg"
+   },
+   {
+    "name": "Green plate",
+    "t": 41.4,
+    "thumb": "table_ph3.jpg"
+   },
+   {
+    "name": "Blue plate",
+    "t": 58.4,
+    "thumb": "table_ph4.jpg"
+   },
+   {
+    "name": "Gray bowl",
+    "t": 80.85,
+    "thumb": "table_ph5.jpg"
+   },
+   {
+    "name": "Spoon",
+    "t": 96.9,
+    "thumb": "table_ph6.jpg"
+   }
+  ]
+ }
+}

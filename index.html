@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProgressFlip</title>
+<meta name="description" content="ProgressFlip: Learning Frame-Level Relative Progress for Long-Horizon Tasks from Human Interventions">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top"><img src="assets/img/logo.png" alt=""><span>ProgressFlip</span></a>
+    <nav class="links" id="navlinks">
+      <a href="#overview">Overview</a>
+      <a href="#glance">At a Glance</a>
+      <a href="#method">Method</a>
+      <a href="#real-world">Policy</a>
+      <a href="#progress">Relative Progress</a>
+      <a href="#results">Results</a>
+      <a href="#conclusion">Conclusion</a>
+      <a href="#bibtex">BibTeX</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ Part 1 封面 (仿 CARD: 全幅背景视频轮播) ============ -->
+<section class="hero" id="top">
+  <div class="hero-stage" id="heroStage" aria-hidden="true"></div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <h1><span class="name"><img class="hero-logo" src="assets/img/logo.png" alt="">ProgressFlip</span>
+        <span class="sub">Learning Frame-Level Relative Progress for Long-Horizon Tasks from Human Interventions</span></h1>
+      <p class="insight">Every human takeover is a free label: it marks the moment <em>relative progress flips sign</em>, from a policy failing to a human recovering.</p>
+      <details class="hero-abs"><summary>Abstract</summary><p>Post-training of robot foundation models increasingly relies on mixed-quality interaction data, which interleaves autonomous rollouts, failure-prone behaviors, and manual recoveries within single trajectories. Exploiting such data requires fine-grained credit assignment, yet accurately evaluating real failure states remains challenging, especially for long-horizon tasks where failures can emerge at any subtask stage. We observe a key phenomenon in human intervention data where task progress degrades as the policy enters a failure and resumes advancement once human recovery begins. Building on this insight, we present ProgressFlip, a progress reward modeling framework that quantifies relative progress through signed temporal offsets between observation pairs. Trained on both expert demonstrations and human intervention data, ProgressFlip provides scalable, frame-level supervision on real physical failures and recoveries without manual annotation. We further introduce Quality-Difficulty Weighted Behavior Cloning (QDW-BC) to resolve stage-level budget imbalance by weighting policy updates with both frame progress and stage difficulty. Across four RoboDojo simulation tasks and two multi-stage real-world tasks, our method improves the average success rate by 11.6% over the state-of-the-art baseline. Specifically, it achieves 90.0% success on table clearing and 76.7% on whiskey sour making, compared with 6.7% and 0% for vanilla BC.</p></details>
+      <div class="authors">
+        <p class="names"><span>Qiuyi Gu<sup>1,2*</sup></span>, <span>Zhipeng Hu<sup>1,2*</sup></span>, <span>Jinyang Xiao<sup>3</sup></span>, <span>Feng Gao<sup>2†</sup></span>, <span>Shu'ang Yu<sup>1,2</sup></span>, <span>Zhihao Liu<sup>5</sup></span>, <span>Wenhao Tang<sup>1,2</sup></span>, <span>Pengcheng Xia<sup>2</sup></span>, <span>Yuanfan Xu<sup>2</sup></span>, <span>Xiaodan Liang<sup>3,4</sup></span>, <span>Jincheng Yu<sup>1</sup></span>, <span>Yu Wang<sup>1</sup></span>, <span>Chao Yu<sup>1‡</sup></span>, <span>Xinlei Chen<sup>1‡</sup></span></p>
+        <p class="affils"><span><sup>1</sup>Tsinghua University</span> &nbsp; <span><sup>2</sup>Striding AI</span> &nbsp; <span><sup>3</sup>Sun Yat-sen University</span> &nbsp; <span><sup>4</sup>Pengcheng Laboratory</span> &nbsp; <span><sup>5</sup>Institute of Automation, Chinese Academy of Sciences</span> &nbsp; <span><sup>*</sup>Equal contribution</span> &nbsp; <span><sup>†</sup>Project leader</span> &nbsp; <span><sup>‡</sup>Equal advising</span></p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#overview">Video</a>
+        <a class="btn" href="#bibtex">BibTeX</a>
+        <a class="btn" aria-disabled="true" title="Coming soon">Paper</a>
+        <a class="btn" aria-disabled="true" title="Coming soon">Code</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bottom wrap">
+    <div class="hero-dots" id="heroDots"></div>
+    <span class="hero-tag" id="heroTag"></span>
+    <span class="hero-mode">ProgressFlip policy · autonomous</span>
+    <button class="hero-toggle" id="heroToggle" type="button" aria-label="Pause background video"></button>
+  </div>
+</section>
+
+<!-- ============ Part 2 Overview ============ -->
+<section class="section section-tint" id="overview">
+  <div class="wrap">
+    <p class="eyebrow">Overview</p>
+    <h2 class="section-title">ProgressFlip in <span class="hl">four minutes</span>.</h2>
+    <div class="overview-video">
+      <video controls preload="metadata" playsinline poster="assets/media/overview/ProgressFlip_video_poster.jpg">
+        <source src="assets/media/overview/ProgressFlip_video.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- ============ At a glance (2026-11-23): Fig.1 左半部分交互版, glance.js ============ -->
+<section class="section" id="glance">
+  <div class="wrap">
+    <p class="eyebrow">At a glance</p>
+    <h2 class="section-title">A human takeover is a free <span class="hl">sign flip</span> of progress.</h2>
+    <p class="lede">A policy can fail by stalling, detouring, or regressing. Each time, the operator takes over and steers it back, so relative progress Δ turns from non-positive before the takeover to positive after it. ProgressFlip uses this flip as supervision. Play the timeline, or drag a walker along its road.</p>
+    <div class="gl-legend"><span><i style="background:#6F6A62"></i>Policy progress</span><span><i style="background:#D0534A"></i>Policy failure</span><span><i style="background:#4472C4"></i>Takeover</span><span><i style="background:#4E9A6B"></i>Human recovery</span></div>
+    <div class="glance" id="glance-box"></div>
+    <div class="contrib-grid">
+      <article class="card"><div class="mark">Supervision</div><h3>Takeovers as free labels</h3><p>Frames before a takeover are supervised only by the sign of progress, with a one-sided hinge loss. Expert and recovery frames keep exact temporal-offset targets. No frame-level annotation is needed.</p></article>
+      <article class="card"><div class="mark">Policy extraction</div><h3>Difficulty-aware weighting</h3><p>QDW-BC weights every frame by its relative progress and by the conditional failure rate of its stage, moving the learning budget from long, easy stages to short bottlenecks.</p></article>
+      <article class="card"><div class="big">83.3%</div><h3>Real-world success</h3><p>Average success on two multi-stage real-world tasks, with <strong>90.0%</strong> on table clearing and <strong>76.7%</strong> on whiskey sour making, compared with 6.7% and 0% for vanilla BC. Across all six tasks, ProgressFlip improves the average success rate by <strong>11.6%</strong> over the state-of-the-art baseline.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Method (2026-11-23): Fig.2 逐步叠加动画, method.js ============ -->
+<section class="section section-tint" id="method">
+  <div class="wrap">
+    <p class="eyebrow">Method</p>
+    <h2 class="section-title">From takeovers to <span class="hl">relative progress</span> to a better policy.</h2>
+    <p class="lede">ProgressFlip segments mixed-quality data at takeovers, learns frame-level relative progress with sign-only supervision on failures, and uses it together with stage difficulty to weight behavior cloning.</p>
+    <div class="method-stage" id="methodStage" role="img" aria-label="ProgressFlip framework: mixed-quality data processing, failure-aware relative progress modeling, and quality-difficulty weighted behavior cloning.">
+      <img src="assets/media/method/frame_12.webp" alt="">
+    </div>
+    <div class="method-bar">
+      <p class="m-caption" id="methodCap" aria-live="polite">&nbsp;</p>
+      <div class="m-dots" id="methodDots"></div>
+      <button class="m-replay" id="methodReplay" type="button" hidden>↻ Watch again</button>
+    </div>
+    <div class="method-points">
+      <div class="point"><h3><span class="n">1</span>Split at the takeover</h3><p>Each episode is decomposed into subtask stages. A takeover splits its stage into a <b>failure segment</b> driven by the policy and a <b>recovery segment</b> driven by the operator.</p></div>
+      <div class="point"><h3><span class="n">2</span>Supervise only the sign</h3><p>How fast a failing policy loses progress is unknown, but its direction is not. Failure pairs are pushed below a margin with a <b>one-sided hinge</b>, while expert and recovery pairs learn exact offsets.</p></div>
+      <div class="point"><h3><span class="n">3</span>Weight by quality and difficulty</h3><p>QDW-BC multiplies a frame quality <b>exp(Δ/β)</b> with a stage difficulty from <b>conditional failure rates</b>, so half of the learning budget follows stage duration and half follows difficulty.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Part 3 真机长程任务 ============ -->
+<section class="section" id="real-world">
+  <div class="wrap">
+    <p class="eyebrow">Policy performance</p>
+    <h2 class="section-title">Downstream policy performance on <span class="hl">multi-stage</span> real-world tasks.</h2>
+    <h3 class="sub-title">Autonomous runs</h3>
+    <div class="tabs" id="demoTabs"></div>
+    <div class="demo" id="demoBox">
+      <div class="demo-main">
+        <div class="media-card"><video id="demoMain" muted playsinline preload="metadata"></video>
+          <span class="tag" id="demoTag">Third-person view</span></div>
+        <div class="transport" id="demoTransport">
+          <button class="pp" aria-label="Play or pause"></button>
+          <div class="scrub" role="slider" aria-label="Seek"><div class="track"><div class="fill"></div></div><div class="ticks"></div><span class="knob"></span></div>
+          <span class="clock">0:00 / 0:00</span>
+          <div class="speeds"></div>
+        </div>
+        <div class="phases" id="demoPhases"></div>
+      </div>
+      <div class="demo-side">
+        <figure><div class="media-card"><video id="demoHead" muted playsinline preload="metadata"></video></div><figcaption>Head camera</figcaption></figure>
+        <figure><div class="media-card"><video id="demoLeft" muted playsinline preload="metadata"></video></div><figcaption>Left wrist</figcaption></figure>
+        <figure><div class="media-card"><video id="demoRight" muted playsinline preload="metadata"></video></div><figcaption>Right wrist</figcaption></figure>
+      </div>
+    </div>
+    <p class="note" id="demoNote"></p>
+  
+    <h3 class="sub-title" id="baselines">ProgressFlip vs. baselines</h3>
+    <div class="tabs" id="cmpTabs"></div>
+    <div class="cmp" id="cmpGrid"></div>
+    <div class="transport" id="cmpTransport">
+      <button class="pp" aria-label="Play or pause"></button>
+      <div class="scrub" role="slider" aria-label="Seek"><div class="track"><div class="fill"></div></div><div class="ticks"></div><span class="knob"></span></div>
+      <span class="clock">0:00 / 0:00</span>
+      <div class="speeds"></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ============ Part 5 Relative progress ============ -->
+<section class="section section-tint" id="progress">
+  <div class="wrap">
+    <p class="eyebrow">Relative progress visualization</p>
+    <h2 class="section-title">Progress drops where the policy fails and <span class="hl">recovers</span> after a takeover.</h2>
+    <p class="lede">Frame-level relative progress predicted by ProgressFlip on held-out real-world runs, synchronized with the third-person camera and the robot's own views. Pick an episode, then play it or drag across the curve.</p>
+
+    <h3 class="sub-title">Real world</h3>
+    <div class="ep-browser" id="ep-whiskey" data-task="whiskey" data-eps="25,28,24,21"></div>
+    <div class="ep-browser" id="ep-table" data-task="table" data-eps="37,36,34,38"></div>
+
+    <h3 class="sub-title">Simulation <span class="muted">(RoboDojo)</span></h3>
+    <div class="task-icons" id="simTabs"></div>
+    <div class="rp-row" id="rp-sim"></div>
+  </div>
+</section>
+
+<!-- ============ Part 6 Results ============ -->
+<section class="section" id="results">
+  <div class="wrap">
+    <p class="eyebrow">Results</p>
+    <h2 class="section-title">Better progress estimates, <span class="hl">better policies</span>.</h2>
+
+    <h3 class="sub-title">Fidelity of predicted progress</h3>
+    <p class="lede small">Progress reward models evaluated independently of downstream policies, on held-out data. Global metrics measure value-order correlation (VOC) and clustering accuracy (CA), and local metrics measure failure detection and recovery on held-out intervention episodes. Higher is better.</p>
+    <div class="table-wrap"><table class="results-table" id="tabQuality"></table></div>
+
+    <h3 class="sub-title">Policy success rates</h3>
+    <p class="lede small">Success rate (SR) over 50 trials per simulated task and 30 trials per real-world task, and Score, the percentage of completed subtask stages. Progress reward models are compared under the same QDW-BC objective, and policy extraction methods are compared using the same ProgressFlip scores.</p>
+    <div class="chart-head"><div class="seg" id="chartMetric"><button type="button" aria-pressed="true">Success rate</button><button type="button" aria-pressed="false">Score</button></div></div>
+    <div class="chart-grid">
+      <figure class="chart wide"><svg id="chartSim" role="img" aria-label="Bar chart of simulation success rates for each progress reward model"></svg><div class="c-legend" id="chartSimLg"></div>
+        <figcaption><b>Simulation.</b> ProgressFlip gives the best policy on all four RoboDojo tasks, tying STEAM on pour, where operators intervene before liquid spills and few failure segments are recorded.</figcaption></figure>
+      <figure class="chart"><svg id="chartReal" role="img" aria-label="Bar chart of real-world success rates for each progress reward model"></svg><div class="c-legend" id="chartRealLg"></div>
+        <figcaption><b>Real world.</b> On multi-stage tasks, ProgressFlip reaches 76.7% and 90.0% success, and improves the six-task average by 11.6 points over STEAM.</figcaption></figure>
+      <figure class="chart"><svg id="chartExt" role="img" aria-label="Bar chart of real-world success rates for each policy extraction method"></svg><div class="c-legend" id="chartExtLg"></div>
+        <figcaption><b>Policy extraction.</b> With identical ProgressFlip scores, difficulty-aware QDW-BC outperforms RA-BC by 26.6 points in average success rate.</figcaption></figure>
+    </div>
+    <details class="full-tables"><summary>Full tables</summary>
+      <div class="table-wrap"><table class="results-table" id="tabMain"></table></div>
+      <div class="table-wrap"><table class="results-table" id="tabExtract"></table></div>
+    </details>
+
+    <h3 class="sub-title">Inference cost</h3>
+    <p class="lede small">Model forward time on one A800 GPU for make a whiskey sour at 20 fps, excluding video decoding and CPU preprocessing. Latency uses batch size one, and GPU time per minute of video uses our batched offline labeling.</p>
+    <div class="table-wrap"><table class="results-table" id="tabCost">
+      <thead><tr><th class="left">Progress reward model</th><th class="vl">Params</th><th>Images / query</th><th>Queries / s</th><th class="vl">Latency (ms / query)</th><th>GPU time (s / min)</th></tr></thead>
+      <tbody>
+        <tr><td class="left">RynnValue <span class="zs">zero-shot</span></td><td class="vl">9.57B</td><td>8</td><td>1</td><td class="vl">177.7</td><td>8.4</td></tr>
+        <tr><td class="left">VLAC <span class="zs">zero-shot</span></td><td class="vl">8.08B</td><td>2</td><td>1</td><td class="vl">157.8</td><td>6.9</td></tr>
+        <tr><td class="left">RECAP</td><td class="vl">0.73B</td><td>3</td><td>20</td><td class="vl">45.7</td><td>12.4</td></tr>
+        <tr><td class="left">TimeRewarder</td><td class="vl">0.15B</td><td>2</td><td>20</td><td class="vl">3.8</td><td>0.6</td></tr>
+        <tr><td class="left">SARM</td><td class="vl">0.27B</td><td>1</td><td>20</td><td class="vl">8.5</td><td>1.7</td></tr>
+        <tr><td class="left">STEAM</td><td class="vl">4.22B</td><td>6 × 3</td><td>20</td><td class="vl">105.2</td><td>37.9</td></tr>
+        <tr class="ours"><td class="left">ProgressFlip (ours)</td><td class="vl">1.41B</td><td>6</td><td>20</td><td class="vl">35.1</td><td>12.6</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<!-- ============ Conclusion (2026-11-23, 仿 STEAM, 由摘要改写) ============ -->
+<section class="section section-tint" id="conclusion">
+  <div class="wrap narrow">
+    <p class="eyebrow">Conclusion</p>
+    <p class="abstract">Post-training of robot foundation models increasingly relies on mixed-quality interaction data, in which autonomous progress, failures, and human recoveries are interleaved within the same trajectory. <strong>ProgressFlip</strong> turns the structure of this data into supervision. A human takeover marks the moment relative progress flips sign, so frames before it are supervised only by the sign of progress, while expert and recovery frames keep exact temporal-offset targets. No frame-level annotation is required, and the resulting progress model detects real physical failures and recoveries on held-out interventions far more reliably than models trained on expert data alone. The same takeovers also reveal where a policy fails. QDW-BC combines frame-level progress with stage-wise conditional failure rates, moving the learning budget from long, easy stages toward short bottlenecks. Across four RoboDojo simulation tasks and two multi-stage real-world tasks, the approach improves average success by 11.6 points over the strongest baseline and reaches 90.0% on table clearing and 76.7% on whiskey sour making, where vanilla behavior cloning succeeds 6.7% and 0% of the time. Human interventions, collected anyway during post-training, are a scalable source of supervision for long-horizon robot learning.</p>
+  </div>
+</section>
+
+<!-- ============ Part 8 BibTeX ============ -->
+<section class="section" id="bibtex">
+  <div class="wrap narrow">
+    <p class="eyebrow">BibTeX</p>
+    <div class="placeholder short"><span>Coming soon</span></div>
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap">ProgressFlip project page</div></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/real_data.js"></script>
+<script src="assets/js/baseline_data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/glance.js"></script>
+<script src="assets/js/method.js"></script>
+<script src="assets/js/results.js"></script>
+</body>
+</html>
