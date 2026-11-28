@@ -28,11 +28,11 @@
   /* ---------------- Part 1: hero 背景视频轮播 (仿 CARD: 5 段依次播放, 交叉淡入) ---------------- */
   (function hero() {
     const CLIPS = [
-      { src: "cover1", tag: "Make a whiskey sour · measure whiskey" },
-      { src: "cover2", tag: "Clear a table · hand over the blue plate" },
-      { src: "cover3", tag: "Make a whiskey sour · scoop ice" },
-      { src: "cover4", tag: "Clear a table · throw away tissues" },
-      { src: "cover5", tag: "Make a whiskey sour · shake and serve" },
+      { src: "cover1", tag: "Add whiskey" },
+      { src: "cover2", tag: "Clear the blue plate" },
+      { src: "cover3", tag: "Add ice" },
+      { src: "cover4", tag: "Put tissue into the dustbin" },
+      { src: "cover5", tag: "Shake and serve the drink" },
     ];
     const stage = $("#heroStage"), dots = $("#heroDots"), tag = $("#heroTag"), btn = $("#heroToggle"), hero = $("#top");
     const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
