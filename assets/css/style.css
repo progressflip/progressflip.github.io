@@ -369,5 +369,6 @@ a{color:var(--pf-dark)}
 .hero .authors{margin-top:18px;font:inherit;color:inherit}
 .hero .authors .names{margin:0;font:500 15px/1.55 var(--font-body);color:rgba(255,255,255,.9)}
 .hero .authors .affils{margin:6px 0 0;font:13px/1.5 var(--font-body);color:rgba(255,255,255,.62)}
+.hero .authors .affils.notes{margin-top:3px}
 .hero .authors sup{font-size:.68em;margin-left:1px}
 .hero .authors .names span,.hero .authors .affils span{white-space:nowrap}
