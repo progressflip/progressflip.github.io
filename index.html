@@ -221,8 +221,12 @@
 <!-- ============ Part 8 BibTeX ============ -->
 <section class="section" id="bibtex">
   <div class="wrap narrow">
-    <p class="eyebrow">BibTeX</p>
-    <pre class="bibtex-code"><code>@misc{gu2026progressflip,
+    <div class="bibtex">
+      <div class="bibtex-head">
+        <span class="eyebrow">BibTeX</span>
+        <button class="copy-btn" id="copyBib" type="button" aria-live="polite">Copy</button>
+      </div>
+    <pre id="bibText"><code>@misc{gu2026progressflip,
   title = {ProgressFlip: Learning Frame-Level Relative Progress for Long-Horizon Tasks from Human Interventions},
   author = {Qiuyi Gu and Zhipeng Hu and Jinyang Xiao and Feng Gao and
             Shu&#x27;ang Yu and Zhihao Liu and Wenhao Tang and Pengcheng Xia and
@@ -234,15 +238,25 @@
   primaryClass = {cs.RO},
   url = {https://arxiv.org/abs/2611.38804}
 }</code></pre>
+    </div>
   </div>
 </section>
 
-<footer class="footer"><div class="wrap">ProgressFlip project page</div></footer>
+<footer class="footer">
+  <div class="wrap">
+    <div class="brand foot-brand">
+      <img src="assets/img/logo.png" alt="" />
+      <span>ProgressFlip</span>
+    </div>
+    <p class="foot-note">Learning Frame-Level Relative Progress for Long-Horizon Tasks from Human Interventions.<br/>Project website</p>
+  </div>
+</footer>
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/real_data.js"></script>
 <script src="assets/js/baseline_data.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/bibtex.js"></script>
 <script src="assets/js/glance.js"></script>
 <script src="assets/js/method.js"></script>
 <script src="assets/js/results.js"></script>

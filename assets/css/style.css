@@ -172,7 +172,10 @@ a{color:var(--pf-dark)}
 .bars .sep{grid-column:1/-1;height:1px;background:var(--rule);margin:2px 0}
 
 .abstract{margin:0;font-size:17px;line-height:1.75;color:var(--ink-soft);text-align:justify}
-.footer{padding:36px 0;text-align:center;font-size:13px;color:var(--muted)}
+.footer{background:#1b1410;color:rgba(255,255,255,.7);padding:54px 0}
+.foot-brand{color:#fff;font-size:22px;margin-bottom:14px}
+.foot-brand img{width:34px;height:34px}
+.foot-note{font-size:14px;line-height:1.7;margin:0;max-width:60ch}
 
 .demo.no-side{grid-template-columns:1fr}
 .demo.no-side .demo-side{display:none}
@@ -373,4 +376,12 @@ a{color:var(--pf-dark)}
 .hero .authors sup{font-size:.68em;margin-left:1px}
 .hero .authors .names span,.hero .authors .affils span{white-space:nowrap}
 
-.bibtex-code{margin:0;padding:24px;border:1px solid var(--rule-strong);border-radius:var(--radius);background:#f2f2f2;font:13px/1.7 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto}
+
+/* Citation card, matching the STEAM project page. */
+.bibtex{background:#fff;border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.bibtex-head{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid var(--rule);background:var(--bg-tint)}
+.bibtex-head .eyebrow{margin:0}
+.copy-btn{font-family:var(--font-body);font-weight:600;font-size:13px;border:1px solid var(--rule-strong);background:#fff;color:var(--ink-soft);border-radius:8px;padding:7px 14px;cursor:pointer;transition:.2s}
+.copy-btn:hover{border-color:var(--pf);color:var(--pf-dark)}
+.copy-btn.copied{background:var(--pf);color:#fff;border-color:var(--pf)}
+.bibtex pre{margin:0;padding:20px 18px;font-family:var(--font-mono);font-size:13px;line-height:1.65;color:var(--ink);white-space:pre-wrap;overflow-wrap:break-word}
